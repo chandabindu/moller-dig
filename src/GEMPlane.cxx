@@ -15,7 +15,7 @@ GEMPlane::GEMPlane(short layer, short mod, int nstrips, int nsamples, double thr
   fLayer(layer), fModule(mod), fNStrips(nstrips), fNSamples(nsamples), fStripThr(thr), fXoffset(offset), fROangle(roangle)
 {
   //fModule = mod;
-  fdX = fNStrips*8.e-4;
+  fdX = fNStrips*8.2e-4;
   
   fStripADCsum = new Int_t[fNStrips];
   fStripADC = new Short_t[fNStrips*fNSamples];

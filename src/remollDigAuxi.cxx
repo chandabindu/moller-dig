@@ -37,7 +37,7 @@ bool UnfoldEvent(
         // Subtract the module y-center so the digitizer sees coordinates near 0.
         // plane12 solid (det 300-313): y range ~583-1065mm, center ~824mm
         // plane34 solid (det 314-327): y range ~612-1096mm, center ~854mm
-        const double yl_center = (h.det < 314) ? 824.0 : 854.0; // mm
+        const double yl_center = (h.det < 314) ? 823.0 : 854.0; // mm
         simdh.xin = h.xl * 1.e-3;
         simdh.yin = (h.yl - yl_center) * 1.e-3;
         simdh.zin = h.zl * 1.e-3;

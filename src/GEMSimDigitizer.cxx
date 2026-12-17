@@ -52,7 +52,7 @@
 #define fXIntegralStepsPerPitch 4
 
 #define fNROPlanes 2
-#define fStripPitch 8.e-4
+#define fStripPitch 8.2e-4
 
 #include <iomanip>
 
@@ -688,6 +688,7 @@ void GEMSimDigitizer::AvaModel(const int ic,
     roangle_mod = -gemdet->GEMPlanes[ic*2+ipl].ROangle();
     dx_mod = gemdet->GEMPlanes[ic*2+ipl].dX();
     xoffset_mod = gemdet->GEMPlanes[ic*2+ipl].Xoffset();
+    const double xoffset_mm = xoffset_mod * 1.e3;
     GEMstrips = gemdet->GEMPlanes[ic*2+ipl].GetNStrips();
     
     // Positions in strip frame
@@ -721,10 +722,10 @@ void GEMSimDigitizer::AvaModel(const int ic,
     h2D_nplanesV_ava_dy->Fill(y1-y0, min(ic,3)*2+ipl);
     h2D_nplanesV_ava_dys->Fill(abs(ys1-ys0), min(ic,3)*2+ipl);
 #endif
-    Int_t iL = max(0, Int_t((xs0*1.e-3+dx_mod/2.)/fStripPitch) );
+    Int_t iL = max(0, Int_t(((xs0-xoffset_mm)*1.e-3+dx_mod/2.)/fStripPitch) );
     iL = min(iL, GEMstrips);
     //pl.GetStrip (xs0 * 1e-3, ys0 * 1e-3);
-    Int_t iU = min(Int_t((xs1*1.e-3+dx_mod/2.)/fStripPitch), GEMstrips);
+    Int_t iU = min(Int_t(((xs1-xoffset_mm)*1.e-3+dx_mod/2.)/fStripPitch), GEMstrips);
     iU = max(0, iU);
     //pl.GetStrip (xs1 * 1e-3, ys1 * 1e-3);
      
@@ -752,8 +753,8 @@ void GEMSimDigitizer::AvaModel(const int ic,
     //
 
     // Limits in x are low edge of first strip to high edge of last
-    Double_t xl = (iL*fStripPitch-dx_mod/2.)*1.e3;//pl.GetStripLowerEdge (iL) * 1000.0;//mm
-    Double_t xr = ((iU+1)*fStripPitch-dx_mod/2.)*1.e3;//pl.GetStripUpperEdge (iU) * 1000.0;//mm
+    Double_t xl = (iL*fStripPitch-dx_mod/2.)*1.e3 + xoffset_mm;//pl.GetStripLowerEdge (iL) * 1000.0;//mm
+    Double_t xr = ((iU+1)*fStripPitch-dx_mod/2.)*1.e3 + xoffset_mm;//pl.GetStripUpperEdge (iU) * 1000.0;//mm
 
 #if DBG_AVA > 1
     cout << "iL gsle " << iL << " " << xl << endl;
@@ -1097,6 +1098,7 @@ void GEMSimDigitizer::AvaModel_2(const int ic,
     roangle_mod = -gemdet->GEMPlanes[ic*2+ipl].ROangle();
     dx_mod = gemdet->GEMPlanes[ic*2+ipl].dX();
     xoffset_mod = gemdet->GEMPlanes[ic*2+ipl].Xoffset();
+    const double xoffset_mm = xoffset_mod * 1.e3;
     GEMstrips = gemdet->GEMPlanes[ic*2+ipl].GetNStrips();
     
     // Positions in strip frame
@@ -1111,9 +1113,9 @@ void GEMSimDigitizer::AvaModel_2(const int ic,
     // Double_t xs1 = x1*cos(roangle_mod) - y1*sin(roangle_mod); 
     // Double_t ys1 = x1*sin(roangle_mod) + y1*cos(roangle_mod);
 
-    Int_t iL = max(0, Int_t((xs0*1.e-3+dx_mod/2.)/fStripPitch) );
+    Int_t iL = max(0, Int_t(((xs0-xoffset_mm)*1.e-3+dx_mod/2.)/fStripPitch) );
     iL = min(iL, GEMstrips);
-    Int_t iU = min(Int_t((xs1*1.e-3+dx_mod/2.)/fStripPitch), GEMstrips);
+    Int_t iU = min(Int_t(((xs1-xoffset_mm)*1.e-3+dx_mod/2.)/fStripPitch), GEMstrips);
     iU = max(0, iU);
     
     if(iL==iU){//nothing to do
@@ -1128,8 +1130,8 @@ void GEMSimDigitizer::AvaModel_2(const int ic,
     //
 
     // Limits in x are low edge of first strip to high edge of last
-    Double_t xl = (iL*fStripPitch-dx_mod/2.)*1.e3;
-    Double_t xr = ((iU+1)*fStripPitch-dx_mod/2.)*1.e3;
+    Double_t xl = (iL*fStripPitch-dx_mod/2.)*1.e3 + xoffset_mm;
+    Double_t xr = ((iU+1)*fStripPitch-dx_mod/2.)*1.e3 + xoffset_mm;
 
 #if DBG_AVA > 0
     cout << "iL gsle " << iL << " " << xl << endl;

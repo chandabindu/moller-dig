@@ -370,9 +370,19 @@ int main(int argc, char **argv)
     }
     //open input file in READ mode
     TFile f_s(chEl_s->GetTitle(), "READ");
-    if(f_s.IsZombie())cout << "File " << chEl_s->GetTitle() << " cannot be found. Please check the path of your file." << endl; 
+
+    if (f_s.IsZombie()) {
+      cout << "File " << chEl_s->GetTitle()
+           << " cannot be opened, continuing" << endl;
+      continue;
+    }
 
     C_s = (TChain*)f_s.Get("T");
+    if (C_s == nullptr) {
+      cout << "File " << chEl_s->GetTitle()
+           << " does not contain a T object, continuing" << endl;
+      continue;
+    }
 
     TString outname = TString(chEl_s->GetTitle());
     outname.ReplaceAll(".root", "_dig.root");
@@ -407,7 +417,7 @@ int main(int argc, char **argv)
       has_data = UnfoldEvent(T_s->hit, R, GEMdetectors,gemdetmap,timeZero,0);
 
       if(has_data){
-        std::cout << "Event = " << ev_s << std::endl;
+        //std::cout << "Event = " << ev_s << std::endl;
 
         for(int k = 0; k<GEMdetectors.size();k++){
 	 GEMSimDig[k]->Digitize(GEMdetectors[k],R, 0);

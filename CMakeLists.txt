@@ -18,8 +18,12 @@ find_package(Geant4 REQUIRED)
 # --------------------------------------------------
 # REMOLL path
 # --------------------------------------------------
-if(NOT DEFINED REMOLL_DIR)
-    message(FATAL_ERROR "Please set REMOLL_DIR")
+if(NOT DEFINED REMOLL_DIR OR REMOLL_DIR STREQUAL "")
+    if(DEFINED ENV{REMOLL_DIR} AND NOT "$ENV{REMOLL_DIR}" STREQUAL "")
+        set(REMOLL_DIR "$ENV{REMOLL_DIR}")
+    else()
+        message(FATAL_ERROR "Please set REMOLL_DIR via -DREMOLL_DIR=... or the REMOLL_DIR environment variable")
+    endif()
 endif()
 
 # --------------------------------------------------
@@ -36,8 +40,7 @@ include_directories(
 # Link directories
 # --------------------------------------------------
 link_directories(
-    ${REMOLL_DIR}/lib
-    ${REMOLL_DIR}/lib64
+    ${REMOLL_DIR}/build
 )
 
 # --------------------------------------------------
@@ -61,7 +64,7 @@ add_executable(mollerdig ${SOURCES})
 target_link_libraries(mollerdig
     ${ROOT_LIBRARIES}
     ${Geant4_LIBRARIES}
-    ${REMOLL_DIR}/lib64/libremoll${CMAKE_SHARED_LIBRARY_SUFFIX}
+    ${REMOLL_DIR}/build/libremoll${CMAKE_SHARED_LIBRARY_SUFFIX}
 )
 
 # --------------------------------------------------
@@ -69,7 +72,7 @@ target_link_libraries(mollerdig
 # --------------------------------------------------
 set_target_properties(mollerdig PROPERTIES
     BUILD_WITH_INSTALL_RPATH TRUE
-#    INSTALL_RPATH "${REMOLL_DIR}/lib64"
-    INSTALL_RPATH "${REMOLL_DIR}/lib64;${Geant4_DIR}/../../..;${ROOT_LIBRARY_DIR}"
+#    INSTALL_RPATH "${REMOLL_DIR}/build"
+    INSTALL_RPATH "${REMOLL_DIR}/build;${Geant4_DIR}/../../..;${ROOT_LIBRARY_DIR}"
 
 )
